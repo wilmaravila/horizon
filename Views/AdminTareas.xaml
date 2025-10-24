@@ -1,0 +1,67 @@
+﻿<Window x:Class="Horizon.Views.AdminTareas"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:Horizon.Views"
+        mc:Ignorable="d"
+        Title="AdminTareas" Height="450" Width="800">
+    <Grid Background="CornflowerBlue">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="3*" />
+            <RowDefinition Height="7*" />
+        </Grid.RowDefinitions>
+
+
+
+        <StackPanel Grid.Row="0"  HorizontalAlignment="Stretch" Height="auto" Orientation="Horizontal" Margin="0">
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="3*" />
+                    <!-- Columna que ocupa el 30% -->
+                    <ColumnDefinition Width="7*" />
+                    <!-- Columna que ocupa el 70% -->
+                </Grid.ColumnDefinitions>
+
+                <StackPanel Grid.Column="0" >
+                    <Label x:Name="InfoUsuario" Width="auto" Height="auto" FontSize="14" FontFamily="Cascadia Code ExtraLight" Content="Hola soy Admin"/>
+                </StackPanel>
+                <StackPanel Grid.Column="1" Margin="30,0,0,0"  Orientation="Horizontal" HorizontalAlignment="Stretch">
+                    <Button Width="60" Height="70" Margin="10,0,20,40" Cursor="Arrow" ClickMode="Press" Click="AsingUsu" BorderBrush="CornflowerBlue" >
+                        <Button.Background>
+                            <ImageBrush ImageSource="/Resours/usuario.png"/>
+                        </Button.Background>
+                      
+                    </Button>
+                    <Button Width="60"  Height="70" Margin="10,0,20,40" Click="AsingProyecto" BorderBrush="CornflowerBlue">
+                        <Button.Background>
+                            <ImageBrush ImageSource="/Resours/proyecto.png"/>
+                        </Button.Background>
+                    </Button>
+                    <Button Width="60"  Height="70" Margin="10,0,20,40" Click="AsingTarea" BorderBrush="CornflowerBlue">
+                        <Button.Background>
+                            <ImageBrush ImageSource="/Resours/tarea.png"/>
+                        </Button.Background>
+                    </Button>
+
+                </StackPanel>
+            </Grid>
+        </StackPanel>
+
+        <StackPanel Grid.Row="1"  HorizontalAlignment="Stretch" >
+
+            <DataGrid x:Name="DataGridTabla" AutoGenerateColumns="False"   HorizontalAlignment="Stretch">
+                <DataGrid.Columns>
+
+                    <DataGridTextColumn Header="Nombre Usuario" Binding="{Binding Usuario.Nombre}" IsReadOnly="True" Width="*"/>
+                    <DataGridTextColumn Header="Rol" Binding="{Binding Usuario.Rol}" IsReadOnly="True" Width="*"/>
+                    <DataGridTextColumn Header="Nombre Tarea" Binding="{Binding NombreTarea}" IsReadOnly="True" Width="*"/>
+                    <DataGridTextColumn Header="Descripcion Tarea" Binding="{Binding DesTarea}" IsReadOnly="True" Width="2*"/>
+                    <DataGridTextColumn Header="Nombre Proyecto" Binding="{Binding Proyecto.NombreProyecto}" IsReadOnly="True" Width="*"/>
+                    <DataGridTextColumn Header="Estado" Binding="{Binding Estado}" IsReadOnly="True" Width="*"/>
+                </DataGrid.Columns>
+            </DataGrid>
+        </StackPanel>
+
+    </Grid>
+</Window>
